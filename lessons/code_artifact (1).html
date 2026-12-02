@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Події та їх наслідки — Інформатика 4 клас</title>
+    <!-- Підключення Google Fonts: Fredoka та Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fredoka: ['"Fredoka"', 'cursive', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Примусовий шрифт Fredoka для заголовків та кнопок */
+        .font-fredoka {
+            font-family: 'Fredoka', cursive, sans-serif !important;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* М'яка тінь для карток */
+        .custom-shadow {
+            box-shadow: 0 10px 30px -5px rgba(109, 40, 217, 0.08), 0 4px 12px -2px rgba(109, 40, 217, 0.04);
+        }
+
+        /* Анімація пульсації для головної кнопки результату */
+        @keyframes pulseGlow {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+            50% {
+                transform: scale(1.03);
+                box-shadow: 0 0 0 14px rgba(255, 255, 255, 0);
+            }
+        }
+
+        .pulse-btn {
+            animation: pulseGlow 2.2s infinite ease-in-out;
+        }
+
+        .pulse-btn:active {
+            transform: scale(0.95);
+            animation: none;
+        }
+
+        /* Стилі для перетягування (Drag & Drop) */
+        .draggable-item {
+            touch-action: none;
+            user-select: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+
+        .draggable-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.96);
+        }
+
+        .drop-zone {
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .drop-zone.drag-over {
+            background-color: rgba(139, 92, 246, 0.12);
+            border-color: #7c3aed;
+            transform: scale(1.01);
+        }
+
+        /* Полотно для конфетті */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-violet-50 via-purple-50 to-fuchsia-50 text-slate-800 pb-12 selection:bg-purple-200 selection:text-purple-900">
+
+    <!-- Canvas для святкового конфетті -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- MAIN CONTAINER -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 space-y-8">
+
+        <!-- 1. БЛОК ШАПКИ (<header>) -->
+        <header class="rounded-3xl bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 py-10 px-6 shadow-xl text-center flex flex-col items-center relative overflow-hidden">
+            <!-- Декоративні фонові кола -->
+            <div class="absolute -top-12 -left-12 w-40 h-40 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+            <div class="absolute -bottom-14 -right-10 w-48 h-48 bg-fuchsia-300/20 rounded-full blur-xl pointer-events-none"></div>
+
+            <!-- Плашка-бедж -->
+            <div class="bg-white/15 backdrop-blur-md border border-white/20 text-white rounded-full px-4 py-1 text-sm font-medium mb-4 flex items-center gap-2 shadow-inner">
+                <span>💻 Інформатика</span>
+                <span>•</span>
+                <span>4 клас</span>
+            </div>
+
+            <!-- Заголовок теми -->
+            <h1 class="font-fredoka text-3xl md:text-4xl text-white font-extrabold tracking-wide drop-shadow-sm">
+                Події та їх наслідки ⚡🎯
+            </h1>
+
+            <!-- Мотивуючий опис -->
+            <p class="text-white/90 text-base md:text-lg font-normal max-w-xl mt-3 leading-relaxed">
+                Дізнайся, як кожна дія запускає ланцюжок подій у житті та комп'ютерних програмах!
+            </p>
+        </header>
+
+        <!-- 2. БЛОК ПРЕЗЕНТАЦІЇ / ТЕОРІЇ (<section>) -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 custom-shadow border border-purple-100/80">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                    <h2 class="font-fredoka text-2xl font-bold text-slate-800 flex items-center gap-2">
+                        <span>🎥</span>
+                        <span>Навчальна презентація</span>
+                    </h2>
+                    <p class="text-slate-500 text-sm sm:text-base mt-1">
+                        Переглянь навчальні матеріали перед виконанням завдань
+                    </p>
+                </div>
+                <span class="self-start sm:self-center text-xs font-semibold px-3 py-1 bg-purple-100 text-purple-700 rounded-full">
+                    Теорія уроку
+                </span>
+            </div>
+
+            <!-- Вбудована презентація Canva -->
+            <div class="aspect-video relative w-full rounded-2xl overflow-hidden shadow-inner border border-slate-200 bg-slate-100">
+                <iframe loading="lazy" 
+                        class="absolute inset-0 w-full h-full border-0 m-0 p-0"
+                        src="https://www.canva.com/design/заглушка/view?embed" 
+                        allowfullscreen="allowfullscreen" 
+                        allow="fullscreen">
+                </iframe>
+            </div>
+        </section>
+
+        <!-- 3. ОСНОВНА ЧАСТИНА: 5 ІНТЕРАКТИВНИХ ЗАВДАНЬ -->
+        <main class="space-y-8">
+
+            <!-- ЗАВДАННЯ 1: Вибір однієї правильної відповіді -->
+            <section id="task-card-1" class="bg-white rounded-3xl p-6 sm:p-8 custom-shadow border border-purple-100/80 transition-all">
+                <div class="flex items-start justify-between gap-4 mb-5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-2xl bg-violet-100 text-violet-700 font-fredoka font-bold text-xl flex items-center justify-center">
+                            1
+                        </div>
+                        <h3 class="font-fredoka text-xl sm:text-2xl font-bold text-slate-800">
+                            Що таке «подія» в інформатиці та житті?
+                        </h3>
+                    </div>
+                    <span class="shrink-0 text-xs font-semibold px-3 py-1 bg-violet-100 text-violet-700 rounded-full">
+                        Один вибір
+                    </span>
+                </div>
+
+                <p class="text-slate-600 mb-5 text-sm sm:text-base">
+                    Обери одне найбільш точне визначення:
+                </p>
+
+                <div id="task1-options" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <button type="button" data-value="a" onclick="selectTask1('a')"
+                        class="task1-btn text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-violet-400 hover:bg-violet-50/50 transition-all font-medium text-slate-700 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-fredoka font-bold flex items-center justify-center shrink-0">А</span>
+                        <span>Будь-яка картинка, намальована на екрані монітора</span>
+                    </button>
+
+                    <button type="button" data-value="b" onclick="selectTask1('b')"
+                        class="task1-btn text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-violet-400 hover:bg-violet-50/50 transition-all font-medium text-slate-700 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-fredoka font-bold flex items-center justify-center shrink-0">Б</span>
+                        <span>Зміна, яка відбувається в певний момент і запускає дію (наслідок)</span>
+                    </button>
+
+                    <button type="button" data-value="c" onclick="selectTask1('c')"
+                        class="task1-btn text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-violet-400 hover:bg-violet-50/50 transition-all font-medium text-slate-700 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-fredoka font-bold flex items-center justify-center shrink-0">В</span>
+                        <span>Назва клавіші, яка вимикає комп'ютер</span>
+                    </button>
+
+                    <button type="button" data-value="d" onclick="selectTask1('d')"
+                        class="task1-btn text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-violet-400 hover:bg-violet-50/50 transition-all font-medium text-slate-700 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-fredoka font-bold flex items-center justify-center shrink-0">Г</span>
+                        <span>Список усіх файлів на робочому столі</span>
+                    </button>
+                </div>
+
+                <!-- Кнопки керування -->
+                <div class="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-slate-100">
+                    <button type="button" onclick="checkTask1()"
+                        class="font-fredoka px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold shadow-lg hover:opacity-95 active:scale-95 transition-all">
+                        Перевірити завдання 1
+                    </button>
+                    <button type="button" onclick="resetTask1()"
+                        class="font-fredoka px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold active:scale-95 transition-all">
+                        Спочатку 🔄
+                    </button>
+                </div>
+
+                <!-- Зворотний зв'язок -->
+                <div id="feedback-1" class="hidden mt-4 p-4 rounded-2xl font-medium text-sm sm:text-base"></div>
+            </section>
+
+            <!-- ЗАВДАННЯ 2: З'єднання пар / Matching Pairs -->
+            <section id="task-card-2" class="bg-white rounded-3xl p-6 sm:p-8 custom-shadow border border-purple-100/80 transition-all">
+                <div class="flex items-start justify-between gap-4 mb-5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-2xl bg-purple-100 text-purple-700 font-fredoka font-bold text-xl flex items-center justify-center">
+                            2
+                        </div>
+                        <h3 class="font-fredoka text-xl sm:text-2xl font-bold text-slate-800">
+                            Знайди пару: Подія ➔ Наслідок
+                        </h3>
+                    </div>
+                    <span class="shrink-0 text-xs font-semibold px-3 py-1 bg-purple-100 text-purple-700 rounded-full">
+                        З'єднання пар
+                    </span>
+                </div>
+
+                <p class="text-slate-600 mb-5 text-sm sm:text-base">
+                    Натисни спочатку на <strong>Подію</strong> зліва, а потім на відповідний <strong>Наслідок</strong> справа. Щоб роз'єднати пару, натисни <strong>«Х»</strong> на правій картці.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Лівий стовпчик: Події -->
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold uppercase tracking-wider text-purple-600 px-1">⚡ Подія</div>
+                        <div id="match-left-col" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Правий стовпчик: Наслідки -->
+                    <div class="space-y-3">
+                        <div class="text-xs font-bold uppercase tracking-wider text-fuchsia-600 px-1">🎯 Наслідок</div>
+                        <div id="match-right-col" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- Кнопки керування -->
+                <div class="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-slate-100">
+                    <button type="button" onclick="checkTask2()"
+                        class="font-fredoka px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold shadow-lg hover:opacity-95 active:scale-95 transition-all">
+                        Перевірити завдання 2
+                    </button>
+                    <button type="button" onclick="resetTask2()"
+                        class="font-fredoka px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold active:scale-95 transition-all">
+                        Спочатку 🔄
+                    </button>
+                </div>
+
+                <!-- Зворотний зв'язок -->
+                <div id="feedback-2" class="hidden mt-4 p-4 rounded-2xl font-medium text-sm sm:text-base"></div>
+            </section>
+
+            <!-- ЗАВДАННЯ 3: Вікторина «Вірно / Невірно» -->
+            <section id="task-card-3" class="bg-white rounded-3xl p-6 sm:p-8 custom-shadow border border-purple-100/80 transition-all">
+                <div class="flex items-start justify-between gap-4 mb-5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-2xl bg-fuchsia-100 text-fuchsia-700 font-fredoka font-bold text-xl flex items-center justify-center">
+                            3
+                        </div>
+                        <h3 class="font-fredoka text-xl sm:text-2xl font-bold text-slate-800">
+                            Правда чи вигадка?
+                        </h3>
+                    </div>
+                    <span class="shrink-0 text-xs font-semibold px-3 py-1 bg-fuchsia-100 text-fuchsia-700 rounded-full">
+                        Вірно / Невірно
+                    </span>
+                </div>
+
+                <p class="text-slate-600 mb-5 text-sm sm:text-base">
+                    Прочитай кожне твердження та обери: це правда чи ні.
+                </p>
+
+                <div id="tf-cards-container" class="space-y-3.5">
+                    <!-- Картки генеруються через JS для чистоти та легкого скидання -->
+                </div>
+
+                <!-- Кнопки керування -->
+                <div class="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-slate-100">
+                    <button type="button" onclick="checkTask3()"
+                        class="font-fredoka px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold shadow-lg hover:opacity-95 active:scale-95 transition-all">
+                        Перевірити завдання 3
+                    </button>
+                    <button type="button" onclick="resetTask3()"
+                        class="font-fredoka px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold active:scale-95 transition-all">
+                        Спочатку 🔄
+                    </button>
+                </div>
+
+                <!-- Зворотний зв'язок -->
+                <div id="feedback-3" class="hidden mt-4 p-4 rounded-2xl font-medium text-sm sm:text-base"></div>
+            </section>
+
+            <!-- ЗАВДАННЯ 4: Заповнення пропусків (Випадаючі списки) -->
+            <section id="task-card-4" class="bg-white rounded-3xl p-6 sm:p-8 custom-shadow border border-purple-100/80 transition-all">
+                <div class="flex items-start justify-between gap-4 mb-5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-2xl bg-indigo-100 text-indigo-700 font-fredoka font-bold text-xl flex items-center justify-center">
+                            4
+                        </div>
+                        <h3 class="font-fredoka text-xl sm:text-2xl font-bold text-slate-800">
+                            Доповни правило програміста
+                        </h3>
+                    </div>
+                    <span class="shrink-0 text-xs font-semibold px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full">
+                        Пропуски в тексті
+                    </span>
+                </div>
+
+                <p class="text-slate-600 mb-5 text-sm sm:text-base">
+                    Обери правильні слова зі списків, щоб вийшла правильна розповідь:
+                </p>
+
+                <div class="bg-gradient-to-br from-violet-50/80 to-fuchsia-50/80 p-5 sm:p-6 rounded-2xl border border-purple-100 text-base sm:text-lg leading-loose text-slate-800 space-y-3">
+                    <p>
+                        1. Коли користувач клікає мишкою по кнопці — це 
+                        <select id="blank-1" class="blank-select mx-1 px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-white font-semibold text-purple-800 focus:outline-none focus:border-purple-500 cursor-pointer">
+                            <option value="">&lt;обрати&gt;</option>
+                            <option value="подія">подія</option>
+                            <option value="наслідок">наслідок</option>
+                            <option value="монітор">монітор</option>
+                        </select>.
+                    </p>
+                    <p>
+                        2. Те, що програма робить у відповідь (наприклад, відкриває вікно) — це 
+                        <select id="blank-2" class="blank-select mx-1 px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-white font-semibold text-purple-800 focus:outline-none focus:border-purple-500 cursor-pointer">
+                            <option value="">&lt;обрати&gt;</option>
+                            <option value="клавіатура">клавіатура</option>
+                            <option value="наслідок">наслідок</option>
+                            <option value="помилка">помилка</option>
+                        </select>.
+                    </p>
+                    <p>
+                        3. У середовищі Скретч рудий кіт, який виконує команди після події, називається 
+                        <select id="blank-3" class="blank-select mx-1 px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-white font-semibold text-purple-800 focus:outline-none focus:border-purple-500 cursor-pointer">
+                            <option value="">&lt;обрати&gt;</option>
+                            <option value="виконавець">виконавець</option>
+                            <option value="принтер">принтер</option>
+                            <option value="папка">папка</option>
+                        </select>.
+                    </p>
+                    <p>
+                        4. Спочатку завжди відбувається подія, а вже після неї настає 
+                        <select id="blank-4" class="blank-select mx-1 px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-white font-semibold text-purple-800 focus:outline-none focus:border-purple-500 cursor-pointer">
+                            <option value="">&lt;обрати&gt;</option>
+                            <option value="початок">початок</option>
+                            <option value="результат">результат</option>
+                            <option value="мишка">мишка</option>
+                        </select>.
+                    </p>
+                </div>
+
+                <!-- Кнопки керування -->
+                <div class="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-slate-100">
+                    <button type="button" onclick="checkTask4()"
+                        class="font-fredoka px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold shadow-lg hover:opacity-95 active:scale-95 transition-all">
+                        Перевірити завдання 4
+                    </button>
+                    <button type="button" onclick="resetTask4()"
+                        class="font-fredoka px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold active:scale-95 transition-all">
+                        Спочатку 🔄
+                    </button>
+                </div>
+
+                <!-- Зворотний зв'язок -->
+                <div id="feedback-4" class="hidden mt-4 p-4 rounded-2xl font-medium text-sm sm:text-base"></div>
+            </section>
+
+            <!-- ЗАВДАННЯ 5: Сортування по кошиках (Drag & Drop) -->
+            <section id="task-card-5" class="bg-white rounded-3xl p-6 sm:p-8 custom-shadow border border-purple-100/80 transition-all">
+                <div class="flex items-start justify-between gap-4 mb-5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 shrink-0 rounded-2xl bg-pink-100 text-pink-700 font-fredoka font-bold text-xl flex items-center justify-center">
+                            5
+                        </div>
+                        <h3 class="font-fredoka text-xl sm:text-2xl font-bold text-slate-800">
+                            Розсортуй картки по кошиках
+                        </h3>
+                    </div>
+                    <span class="shrink-0 text-xs font-semibold px-3 py-1 bg-pink-100 text-pink-700 rounded-full">
+                        Перетягування
+                    </span>
+                </div>
+
+                <p class="text-slate-600 mb-5 text-sm sm:text-base">
+                    Перетягни кожну картку у відповідний кошик: де <strong>Подія</strong>, а де її <strong>Наслідок</strong>. (На планшеті або телефоні можна також натиснути на картку, а потім на кошик).
+                </p>
+
+                <!-- Банк нерозсортованих карток -->
+                <div id="drag-source-pool" 
+                     ondragover="allowDrop(event)" 
+                     ondrop="dropToZone(event, 'pool')"
+                     onclick="handleZoneClick('pool')"
+                     class="min-h-[84px] p-4 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap gap-2.5 items-center justify-center mb-6">
+                    <!-- Картки додаються скриптом -->
+                </div>
+
+                <!-- Два кошики -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Кошик 1: Події -->
+                    <div id="bucket-event"
+                         ondragover="allowDrop(event)"
+                         ondragleave="leaveDrop(event)"
+                         ondrop="dropToZone(event, 'event')"
+                         onclick="handleZoneClick('event')"
+                         class="drop-zone min-h-[180px] p-5 rounded-3xl bg-violet-50/70 border-2 border-dashed border-violet-300 flex flex-col">
+                        <div class="flex items-center justify-center gap-2 mb-3 pb-2 border-b border-violet-200/70">
+                            <span class="text-xl">⚡</span>
+                            <h4 class="font-fredoka text-lg font-bold text-violet-800">Подія (Причина)</h4>
+                        </div>
+                        <div id="bucket-event-items" class="flex-1 flex flex-col gap-2.5 justify-start"></div>
+                    </div>
+
+                    <!-- Кошик 2: Наслідки -->
+                    <div id="bucket-consequence"
+                         ondragover="allowDrop(event)"
+                         ondragleave="leaveDrop(event)"
+                         ondrop="dropToZone(event, 'consequence')"
+                         onclick="handleZoneClick('consequence')"
+                         class="drop-zone min-h-[180px] p-5 rounded-3xl bg-fuchsia-50/70 border-2 border-dashed border-fuchsia-300 flex flex-col">
+                        <div class="flex items-center justify-center gap-2 mb-3 pb-2 border-b border-fuchsia-200/70">
+                            <span class="text-xl">🎯</span>
+                            <h4 class="font-fredoka text-lg font-bold text-fuchsia-800">Наслідок (Результат)</h4>
+                        </div>
+                        <div id="bucket-consequence-items" class="flex-1 flex flex-col gap-2.5 justify-start"></div>
+                    </div>
+                </div>
+
+                <!-- Кнопки керування -->
+                <div class="flex flex-wrap items-center gap-3 mt-6 pt-5 border-t border-slate-100">
+                    <button type="button" onclick="checkTask5()"
+                        class="font-fredoka px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-purple-600 text-white font-semibold shadow-lg hover:opacity-95 active:scale-95 transition-all">
+                        Перевірити завдання 5
+                    </button>
+                    <button type="button" onclick="resetTask5()"
+                        class="font-fredoka px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold active:scale-95 transition-all">
+                        Спочатку 🔄
+                    </button>
+                </div>
+
+                <!-- Зворотний зв'язок -->
+                <div id="feedback-5" class="hidden mt-4 p-4 rounded-2xl font-medium text-sm sm:text-base"></div>
+            </section>
+
+        </main>
+
+        <!-- 4. ПІДСУМКОВИЙ БЛОК ТА ЗНАЧОК (<section>) -->
+        <section class="rounded-3xl bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 p-8 sm:p-10 text-center text-white shadow-xl relative overflow-hidden">
+            <div class="max-w-2xl mx-auto relative z-10">
+                <h2 class="font-fredoka text-2xl sm:text-3xl font-bold mb-3">
+                    Готовий дізнатися свій результат?
+                </h2>
+                <p class="text-white/90 text-sm sm:text-base mb-6">
+                    Натисни кнопку нижче, щоб перевірити всі 5 завдань і отримати свій цифровий значок!
+                </p>
+
+                <button type="button" onclick="calculateFinalResult()"
+                    class="pulse-btn font-fredoka text-lg sm:text-xl px-8 py-4 rounded-2xl bg-white text-purple-700 font-bold shadow-xl hover:bg-purple-50 transition-all cursor-pointer">
+                    🌟 Отримати свій значок! 🌟
+                </button>
+
+                <!-- Блок результату (з'являється після кліку) -->
+                <div id="final-result-box" class="hidden mt-8 p-6 sm:p-8 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25 text-white transition-all">
+                    <div id="badge-emoji" class="text-6xl mb-3">🏆</div>
+                    <div class="inline-block px-4 py-1 rounded-full bg-white/20 text-sm font-bold mb-2">
+                        Твій результат: <span id="final-score-text">5 / 5</span>
+                    </div>
+                    <h3 id="badge-title" class="font-fredoka text-2xl sm:text-3xl font-extrabold mt-1">
+                        Гранд-майстер подій!
+                    </h3>
+                    <p id="badge-desc" class="text-white/95 text-sm sm:text-base max-w-lg mx-auto mt-2 leading-relaxed">
+                        Неймовірно! Ти бездоганно розумієш, як працюють події та їх наслідки!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. БЛОК З ПРАКТИЧНИМ ЗАВДАННЯМ -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 custom-shadow border-2 border-purple-200 relative overflow-hidden">
+            <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white text-3xl flex items-center justify-center shrink-0 shadow-md">
+                    🚀
+                </div>
+                <div class="flex-1">
+                    <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-100 text-purple-700 mb-2">
+                        Практична місія за комп'ютером
+                    </span>
+                    <h3 class="font-fredoka text-xl sm:text-2xl font-bold text-slate-800 mb-3">
+                        Створи міні-гру «Чарівний перетворювач» у Scratch!
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-slate-600">
+                        <div class="p-3.5 rounded-2xl bg-violet-50/70 border border-violet-100">
+                            <span class="font-fredoka font-bold text-violet-700 block mb-1">Крок 1. Обери героя 🐱</span>
+                            Відкрий Скретч та додай будь-якого спрайта на сцену.
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-100">
+                            <span class="font-fredoka font-bold text-purple-700 block mb-1">Крок 2. Додай подію ⚡</span>
+                            Візьми жовтий блок <strong>«Коли натиснуто на спрайт»</strong>.
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-fuchsia-50/70 border border-fuchsia-100">
+                            <span class="font-fredoka font-bold text-fuchsia-700 block mb-1">Крок 3. Створи наслідок 🎯</span>
+                            Приєднай блок <strong>«Змінити образ»</strong> або <strong>«Змінити ефект колір»</strong> і клікни на героя!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ФУТЕР -->
+        <footer class="text-center text-slate-500 text-sm py-4">
+            © 2026 | Інформатика — 4 клас | Автор: Юрій Шроль
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT ЛОГІКА -->
+    <script>
+        // ==========================================
+        // ДОПОМІЖНІ ФУНКЦІЇ ЗВОРОТНОГО ЗВ'ЯЗКУ
+        // ==========================================
+        function showFeedback(taskNum, status, message) {
+            const box = document.getElementById(`feedback-${taskNum}`);
+            box.classList.remove(
+                'hidden',
+                'bg-emerald-50', 'text-emerald-800', 'border-emerald-200',
+                'bg-amber-50', 'text-amber-800', 'border-amber-200',
+                'bg-rose-50', 'text-rose-800', 'border-rose-200',
+                'border'
+            );
+
+            box.classList.add('border');
+
+            if (status === 'success') {
+                box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+                box.innerHTML = `✅ <strong>Чудово!</strong> ${message}`;
+            } else if (status === 'partial') {
+                box.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+                box.innerHTML = `⏳ <strong>Залишилося трошки подумати!</strong> ${message}`;
+            } else {
+                box.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200');
+                box.innerHTML = `💡 <strong>Спробуй ще раз!</strong> ${message}`;
+            }
+        }
+
+        function hideFeedback(taskNum) {
+            const box = document.getElementById(`feedback-${taskNum}`);
+            box.classList.add('hidden');
+            box.innerHTML = '';
+        }
+
+        // ==========================================
+        // ЗАВДАННЯ 1: ОДИН ВИБІР (Single Choice)
+        // ==========================================
+        let selectedTask1Option = null;
+
+        function selectTask1(val) {
+            selectedTask1Option = val;
+            hideFeedback(1);
+            const buttons = document.querySelectorAll('.task1-btn');
+            buttons.forEach(btn => {
+                const badge = btn.querySelector('span:first-child');
+                if (btn.dataset.value === val) {
+                    btn.classList.remove('border-slate-200', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                    btn.classList.add('border-violet-600', 'bg-violet-50', 'shadow-sm');
+                    badge.classList.remove('bg-slate-100', 'text-slate-600');
+                    badge.classList.add('bg-violet-600', 'text-white');
+                } else {
+                    btn.classList.remove('border-violet-600', 'bg-violet-50', 'shadow-sm', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                    btn.classList.add('border-slate-200');
+                    badge.classList.remove('bg-violet-600', 'text-white');
+                    badge.classList.add('bg-slate-100', 'text-slate-600');
+                }
+            });
+        }
+
+        function checkTask1() {
+            if (!selectedTask1Option) {
+                showFeedback(1, 'partial', 'Обери один із чотирьох варіантів відповіді.');
+                return false;
+            }
+
+            const isCorrect = selectedTask1Option === 'b';
+            const buttons = document.querySelectorAll('.task1-btn');
+            buttons.forEach(btn => {
+                if (btn.dataset.value === selectedTask1Option) {
+                    btn.classList.remove('border-violet-600', 'bg-violet-50');
+                    if (isCorrect) {
+                        btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    } else {
+                        btn.classList.add('border-rose-500', 'bg-rose-50');
+                    }
+                }
+            });
+
+            if (isCorrect) {
+                showFeedback(1, 'success', 'Подія — це саме та зміна, яка запускає дію.');
+                return true;
+            } else {
+                showFeedback(1, 'error', 'Подумай, що змушує програму або героя почати діяти.');
+                return false;
+            }
+        }
+
+        function resetTask1() {
+            selectedTask1Option = null;
+            hideFeedback(1);
+            document.querySelectorAll('.task1-btn').forEach(btn => {
+                const badge = btn.querySelector('span:first-child');
+                btn.className = 'task1-btn text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-violet-400 hover:bg-violet-50/50 transition-all font-medium text-slate-700 flex items-center gap-3';
+                badge.className = 'w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-fredoka font-bold flex items-center justify-center shrink-0';
+            });
+        }
+
+        // ==========================================
+        // ЗАВДАННЯ 2: З'ЄДНАННЯ ПАР (Matching Pairs)
+        // ==========================================
+        const matchData = [
+            { id: 'p1', left: '⌨️ Натиснули пробіл у грі', right: '🦘 Персонаж підстрибнув' },
+            { id: 'p2', left: '🌧️ Почався сильний дощ', right: '☂️ Люди відкрили парасольки' },
+            { id: 'p3', left: '🖱️ Клікнули на хрестик [X]', right: '🚪 Програма закрилася' },
+            { id: 'p4', left: '🔔 Задзвонив шкільний дзвоник', right: '🏃 Учні пішли на перерву' }
+        ];
+
+        // Пастельні кольори для утворених пар
+        const pairThemes = [
+            { bg: 'bg-sky-50', border: 'border-sky-400', badge: 'bg-sky-500 text-white' },
+            { bg: 'bg-amber-50', border: 'border-amber-400', badge: 'bg-amber-500 text-white' },
+            { bg: 'bg-teal-50', border: 'border-teal-400', badge: 'bg-teal-500 text-white' },
+            { bg: 'bg-pink-50', border: 'border-pink-400', badge: 'bg-pink-500 text-white' }
+        ];
+
+        let rightOrder = [];
+        let activeLeftId = null;
+        // connections: { leftId: { rightId, themeIndex } }
+        let connections = {};
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function initTask2() {
+            rightOrder = shuffleArray(matchData.map(item => ({ id: item.id, text: item.right })));
+            // Гарантуємо, що перемішаний список не збігається повністю з початковим
+            if (rightOrder.every((item, idx) => item.id === matchData[idx].id)) {
+                rightOrder.reverse();
+            }
+            activeLeftId = null;
+            connections = {};
+            renderTask2();
+        }
+
+        function renderTask2() {
+            const leftCol = document.getElementById('match-left-col');
+            const rightCol = document.getElementById('match-right-col');
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            // Мапа rightId -> { leftId, themeIndex }
+            const rightToLeft = {};
+            Object.entries(connections).forEach(([lId, info]) => {
+                rightToLeft[info.rightId] = { leftId: lId, themeIndex: info.themeIndex };
+            });
+
+            // Рендер лівого стовпчика
+            matchData.forEach(item => {
+                const conn = connections[item.id];
+                const isSelected = activeLeftId === item.id;
+                const card = document.createElement('div');
+
+                let styleClasses = 'border-slate-200 bg-white hover:border-purple-400';
+                if (conn) {
+                    const t = pairThemes[conn.themeIndex];
+                    styleClasses = `${t.border} ${t.bg}`;
+                } else if (isSelected) {
+                    styleClasses = 'border-violet-600 bg-violet-50 ring-2 ring-violet-300';
+                }
+
+                card.className = `relative p-4 rounded-2xl border-2 cursor-pointer transition-all font-medium text-slate-700 select-none ${styleClasses}`;
+                card.onclick = () => handleLeftClick(item.id);
+
+                let badgeHtml = '';
+                if (conn) {
+                    const t = pairThemes[conn.themeIndex];
+                    badgeHtml = `<span class="absolute -top-2.5 right-3 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm ${t.badge}">З’єднано</span>`;
+                }
+
+                card.innerHTML = `${badgeHtml}<span>${item.left}</span>`;
+                leftCol.appendChild(card);
+            });
+
+            // Рендер правого стовпчика
+            rightOrder.forEach(item => {
+                const conn = rightToLeft[item.id];
+                const card = document.createElement('div');
+
+                let styleClasses = 'border-slate-200 bg-white hover:border-fuchsia-400';
+                if (conn) {
+                    const t = pairThemes[conn.themeIndex];
+                    styleClasses = `${t.border} ${t.bg}`;
+                }
+
+                card.className = `relative p-4 rounded-2xl border-2 cursor-pointer transition-all font-medium text-slate-700 select-none ${styleClasses}`;
+                card.onclick = () => handleRightClick(item.id);
+
+                let closeBtnHtml = '';
+                if (conn) {
+                    closeBtnHtml = `
+                        <button type="button" title="Роз'єднати"
+                            onclick="event.stopPropagation(); disconnectPair('${conn.leftId}')"
+                            class="absolute -top-2.5 right-3 w-6 h-6 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold flex items-center justify-center shadow-md transition-transform active:scale-90">
+                            Х
+                        </button>`;
+                }
+
+                card.innerHTML = `${closeBtnHtml}<span>${item.text}</span>`;
+                rightCol.appendChild(card);
+            });
+        }
+
+        function handleLeftClick(leftId) {
+            hideFeedback(2);
+            activeLeftId = (activeLeftId === leftId) ? null : leftId;
+            renderTask2();
+        }
+
+        function handleRightClick(rightId) {
+            hideFeedback(2);
+            if (!activeLeftId) {
+                showFeedback(2, 'partial', 'Спочатку натисни на картку Події в лівому стовпчику.');
+                return;
+            }
+
+            // Якщо ця права картка вже була з'єднана з іншою лівою — звільняємо її
+            Object.keys(connections).forEach(lId => {
+                if (connections[lId].rightId === rightId) {
+                    delete connections[lId];
+                }
+            });
+
+            // Знаходимо вільний індекс кольору
+            const usedThemes = new Set(Object.values(connections).map(c => c.themeIndex));
+            let freeTheme = 0;
+            while (usedThemes.has(freeTheme) && freeTheme < pairThemes.length) {
+                freeTheme++;
+            }
+
+            connections[activeLeftId] = { rightId, themeIndex: freeTheme % pairThemes.length };
+            activeLeftId = null;
+            renderTask2();
+        }
+
+        function disconnectPair(leftId) {
+            hideFeedback(2);
+            delete connections[leftId];
+            renderTask2();
+        }
+
+        function checkTask2() {
+            const totalPairs = matchData.length;
+            const connectedCount = Object.keys(connections).length;
+
+            if (connectedCount === 0) {
+                showFeedback(2, 'partial', 'З’єднай картки з лівого та правого стовпчиків.');
+                return false;
+            }
+
+            if (connectedCount < totalPairs) {
+                showFeedback(2, 'partial', `Ти з’єднав ${connectedCount} із ${totalPairs} пар. Заверши всі пари!`);
+                return false;
+            }
+
+            let correctCount = 0;
+            Object.entries(connections).forEach(([lId, info]) => {
+                if (lId === info.rightId) {
+                    correctCount++;
+                }
+            });
+
+            if (correctCount === totalPairs) {
+                showFeedback(2, 'success', 'Усі 4 події та їх наслідки поєднані безпомилково!');
+                return true;
+            } else {
+                showFeedback(2, 'error', `Правильно з’єднано ${correctCount} із ${totalPairs}. Натисни «Х» на помилкових парах і спробуй ще.`);
+                return false;
+            }
+        }
+
+        function resetTask2() {
+            hideFeedback(2);
+            initTask2();
+        }
+
+        // ==========================================
+        // ЗАВДАННЯ 3: ВІРНО / НЕВІРНО (True or False)
+        // ==========================================
+        const tfStatements = [
+            { id: 0, text: 'Натискання клавіші на клавіатурі — це подія для комп’ютера.', answer: true },
+            { id: 1, text: 'У комп’ютерній грі наслідок може відбутися раніше за подію.', answer: false },
+            { id: 2, text: 'Одна подія може викликати одразу кілька різних наслідків.', answer: true },
+            { id: 3, text: 'У Скретч блок «Коли натиснуто зелений прапорець» чекає на подію.', answer: true }
+        ];
+
+        let tfUserAnswers = [null, null, null, null];
+
+        function renderTask3() {
+            const container = document.getElementById('tf-cards-container');
+            container.innerHTML = '';
+
+            tfStatements.forEach((item, idx) => {
+                const userVal = tfUserAnswers[idx];
+                const row = document.createElement('div');
+                row.className = 'p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all';
+                row.id = `tf-row-${idx}`;
+
+                const trueBtnActive = userVal === true
+                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-md scale-[1.02]'
+                    : 'bg-white text-emerald-700 border-emerald-200 hover:bg-emerald-50';
+
+                const falseBtnActive = userVal === false
+                    ? 'bg-rose-600 text-white border-rose-600 shadow-md scale-[1.02]'
+                    : 'bg-white text-rose-700 border-rose-200 hover:bg-rose-50';
+
+                row.innerHTML = `
+                    <div class="font-medium text-slate-700 text-sm sm:text-base flex items-start gap-2.5">
+                        <span class="font-fredoka font-bold text-fuchsia-600">${idx + 1}.</span>
+                        <span>${item.text}</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <button type="button" onclick="selectTF(${idx}, true)"
+                            class="font-fredoka px-4 py-2 rounded-xl border-2 text-sm font-semibold transition-all active:scale-95 ${trueBtnActive}">
+                            👍 Так / Правда
+                        </button>
+                        <button type="button" onclick="selectTF(${idx}, false)"
+                            class="font-fredoka px-4 py-2 rounded-xl border-2 text-sm font-semibold transition-all active:scale-95 ${falseBtnActive}">
+                            👎 Ні / Неправда
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function selectTF(idx, val) {
+            hideFeedback(3);
+            tfUserAnswers[idx] = val;
+            renderTask3();
+        }
+
+        function checkTask3() {
+            const answered = tfUserAnswers.filter(v => v !== null).length;
+            if (answered < tfStatements.length) {
+                showFeedback(3, 'partial', `Ти відповів на ${answered} із ${tfStatements.length} тверджень.`);
+                return false;
+            }
+
+            let correct = 0;
+            tfStatements.forEach((item, idx) => {
+                const row = document.getElementById(`tf-row-${idx}`);
+                row.classList.remove('border-slate-100', 'border-emerald-400', 'border-rose-400', 'bg-emerald-50/40', 'bg-rose-50/40');
+                if (tfUserAnswers[idx] === item.answer) {
+                    correct++;
+                    row.classList.add('border-emerald-400', 'bg-emerald-50/40');
+                } else {
+                    row.classList.add('border-rose-400', 'bg-rose-50/40');
+                }
+            });
+
+            if (correct === tfStatements.length) {
+                showFeedback(3, 'success', 'Ти правильно розпізнав усі факти про події!');
+                return true;
+            } else {
+                showFeedback(3, 'error', `Правильних відповідей: ${correct} із ${tfStatements.length}. Перевір підсвічені червоним рядки.`);
+                return false;
+            }
+        }
+
+        function resetTask3() {
+            hideFeedback(3);
+            tfUserAnswers = [null, null, null, null];
+            renderTask3();
+        }
+
+        // ==========================================
+        // ЗАВДАННЯ 4: ПРОПУСКИ В ТЕКСТІ (Dropdowns)
+        // ==========================================
+        const blankAnswers = {
+            'blank-1': 'подія',
+            'blank-2': 'наслідок',
+            'blank-3': 'виконавець',
+            'blank-4': 'результат'
+        };
+
+        document.querySelectorAll('.blank-select').forEach(sel => {
+            sel.addEventListener('change', () => {
+                hideFeedback(4);
+                sel.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                sel.classList.add('border-purple-200', 'bg-white');
+            });
+        });
+
+        function checkTask4() {
+            const ids = Object.keys(blankAnswers);
+            let filled = 0;
+            let correct = 0;
+
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el.value !== '') filled++;
+            });
+
+            if (filled < ids.length) {
+                showFeedback(4, 'partial', `Заповнено ${filled} із ${ids.length} пропусків. Обери всі слова.`);
+                return false;
+            }
+
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('border-purple-200', 'bg-white', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                if (el.value === blankAnswers[id]) {
+                    correct++;
+                    el.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else {
+                    el.classList.add('border-rose-500', 'bg-rose-50');
+                }
+            });
+
+            if (correct === ids.length) {
+                showFeedback(4, 'success', 'Усі слова на своїх місцях! Правило складено ідеально.');
+                return true;
+            } else {
+                showFeedback(4, 'error', `Правильно обрано ${correct} із ${ids.length} слів. Зміни виділені червоним варіанти.`);
+                return false;
+            }
+        }
+
+        function resetTask4() {
+            hideFeedback(4);
+            Object.keys(blankAnswers).forEach(id => {
+                const el = document.getElementById(id);
+                el.value = '';
+                el.className = 'blank-select mx-1 px-3 py-1.5 rounded-xl border-2 border-purple-200 bg-white font-semibold text-purple-800 focus:outline-none focus:border-purple-500 cursor-pointer';
+            });
+        }
+
+        // ==========================================
+        // ЗАВДАННЯ 5: СОРТУВАННЯ ПО КОШИКАХ (Drag & Drop)
+        // ==========================================
+        const sortItemsData = [
+            { id: 's1', text: '🔘 Натиснули кнопку ввімкнення', category: 'event' },
+            { id: 's2', text: '🖥️ Монітор засвітився', category: 'consequence' },
+            { id: 's3', text: '🚦 Світлофор засвітив зелений', category: 'event' },
+            { id: 's4', text: '🚶 Пішоходи перейшли дорогу', category: 'consequence' },
+            { id: 's5', text: '👆 Торкнулися екрана смартфона', category: 'event' },
+            { id: 's6', text: '📱 Відкрився улюблений додаток', category: 'consequence' }
+        ];
+
+        // Стан розташування: { id: 'pool' | 'event' | 'consequence' }
+        let sortPlacements = {};
+        let draggedItemId = null;
+        let selectedTouchItemId = null;
+
+        function initTask5() {
+            const shuffled = shuffleArray(sortItemsData);
+            sortPlacements = {};
+            shuffled.forEach(item => {
+                sortPlacements[item.id] = 'pool';
+            });
+            draggedItemId = null;
+            selectedTouchItemId = null;
+            renderTask5();
+        }
+
+        function renderTask5() {
+            const pool = document.getElementById('drag-source-pool');
+            const eventBox = document.getElementById('bucket-event-items');
+            const consBox = document.getElementById('bucket-consequence-items');
+
+            pool.innerHTML = '';
+            eventBox.innerHTML = '';
+            consBox.innerHTML = '';
+
+            Object.keys(sortPlacements).forEach(id => {
+                const item = sortItemsData.find(x => x.id === id);
+                const loc = sortPlacements[id];
+                const isSelected = selectedTouchItemId === id;
+
+                const chip = document.createElement('div');
+                chip.id = `chip-${item.id}`;
+                chip.draggable = true;
+                chip.textContent = item.text;
+
+                chip.className = `draggable-item px-4 py-2.5 rounded-2xl bg-white border-2 font-medium text-sm sm:text-base text-slate-700 shadow-sm cursor-grab active:cursor-grabbing ${
+                    isSelected ? 'border-purple-600 ring-2 ring-purple-300 bg-purple-50' : 'border-slate-200 hover:border-purple-400'
+                }`;
+
+                chip.ondragstart = (e) => {
+                    draggedItemId = item.id;
+                    chip.classList.add('dragging');
+                    if (e.dataTransfer) {
+                        e.dataTransfer.setData('text/plain', item.id);
+                    }
+                };
+
+                chip.ondragend = () => {
+                    chip.classList.remove('dragging');
+                    draggedItemId = null;
+                };
+
+                // Підтримка кліку для зручного вибору на сенсорних екранах
+                chip.onclick = (e) => {
+                    e.stopPropagation();
+                    hideFeedback(5);
+                    selectedTouchItemId = (selectedTouchItemId === item.id) ? null : item.id;
+                    renderTask5();
+                };
+
+                if (loc === 'pool') {
+                    pool.appendChild(chip);
+                } else if (loc === 'event') {
+                    eventBox.appendChild(chip);
+                } else {
+                    consBox.appendChild(chip);
+                }
+            });
+
+            if (pool.children.length === 0) {
+                pool.innerHTML = '<span class="text-xs sm:text-sm text-slate-400 font-medium">Усі картки розкладено по кошиках!</span>';
+            }
+        }
+
+        function allowDrop(e) {
+            e.preventDefault();
+            const zone = e.currentTarget;
+            if (zone.classList.contains('drop-zone')) {
+                zone.classList.add('drag-over');
+            }
+        }
+
+        function leaveDrop(e) {
+            const zone = e.currentTarget;
+            zone.classList.remove('drag-over');
+        }
+
+        function dropToZone(e, targetZone) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('drag-over');
+            hideFeedback(5);
+
+            const id = draggedItemId || (e.dataTransfer && e.dataTransfer.getData('text/plain'));
+            if (id && sortPlacements[id]) {
+                sortPlacements[id] = targetZone;
+                selectedTouchItemId = null;
+                renderTask5();
+            }
+        }
+
+        function handleZoneClick(targetZone) {
+            if (selectedTouchItemId) {
+                hideFeedback(5);
+                sortPlacements[selectedTouchItemId] = targetZone;
+                selectedTouchItemId = null;
+                renderTask5();
+            }
+        }
+
+        function checkTask5() {
+            const inPool = Object.values(sortPlacements).filter(v => v === 'pool').length;
+            if (inPool > 0) {
+                showFeedback(5, 'partial', `Залишилося розкласти ще ${inPool} картк(и) у кошики.`);
+                return false;
+            }
+
+            let correct = 0;
+            sortItemsData.forEach(item => {
+                const chip = document.getElementById(`chip-${item.id}`);
+                chip.classList.remove('border-slate-200', 'border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+                if (sortPlacements[item.id] === item.category) {
+                    correct++;
+                    chip.classList.add('border-emerald-500', 'bg-emerald-50');
+                } else {
+                    chip.classList.add('border-rose-500', 'bg-rose-50');
+                }
+            });
+
+            if (correct === sortItemsData.length) {
+                showFeedback(5, 'success', 'Браво! Ти безпомилково відрізняєш причину (подію) від результату (наслідку)!');
+                return true;
+            } else {
+                showFeedback(5, 'error', `Правильно розсортовано ${correct} із ${sortItemsData.length} карток. Перемісти червоні картки в інший кошик.`);
+                return false;
+            }
+        }
+
+        function resetTask5() {
+            hideFeedback(5);
+            initTask5();
+        }
+
+        // ==========================================
+        // ПІДСУМКОВА ОЦІНКА ТА КОНФЕТТІ
+        // ==========================================
+        function calculateFinalResult() {
+            const r1 = checkTask1();
+            const r2 = checkTask2();
+            const r3 = checkTask3();
+            const r4 = checkTask4();
+            const r5 = checkTask5();
+
+            const score = [r1, r2, r3, r4, r5].filter(Boolean).length;
+
+            const resultBox = document.getElementById('final-result-box');
+            const scoreText = document.getElementById('final-score-text');
+            const badgeEmoji = document.getElementById('badge-emoji');
+            const badgeTitle = document.getElementById('badge-title');
+            const badgeDesc = document.getElementById('badge-desc');
+
+            scoreText.textContent = `${score} / 5`;
+            resultBox.classList.remove('hidden');
+
+            if (score === 5) {
+                badgeEmoji.textContent = '🏆';
+                badgeTitle.textContent = 'Гранд-майстер подій!';
+                badgeDesc.textContent = 'Фантастичний результат 5 із 5! Ти справжній знавець алгоритмів, подій та їх наслідків!';
+                launchConfetti();
+            } else if (score >= 3) {
+                badgeEmoji.textContent = '🔍';
+                badgeTitle.textContent = 'Дослідник алгоритмів!';
+                badgeDesc.textContent = 'Чудова робота! Ти вже добре розумієш тему. Переглянь підказки у завданнях, щоб досягти 5 із 5!';
+            } else {
+                badgeEmoji.textContent = '🌱';
+                badgeTitle.textContent = 'Юний учень!';
+                badgeDesc.textContent = 'Гарний старт! Переглянь навчальну презентацію ще раз та спробуй покращити свій результат.';
+            }
+
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Анімація конфетті на Canvas
+        function launchConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#a855f7', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#f43f5e'];
+            const particles = [];
+
+            for (let i = 0; i < 140; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 6,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3.5 + 2.5,
+                    speedX: Math.random() * 2 - 1,
+                    angle: Math.random() * 360,
+                    spin: Math.random() * 6 - 3
+                });
+            }
+
+            let frame = 0;
+            function animateConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.angle += p.spin;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.angle * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+
+                frame++;
+                if (frame < 190) {
+                    requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            animateConfetti();
+        }
+
+        // Ініціалізація динамічних завдань при завантаженні
+        window.addEventListener('DOMContentLoaded', () => {
+            initTask2();
+            renderTask3();
+            initTask5();
+        });
+    </script>
+</body>
+</html>
